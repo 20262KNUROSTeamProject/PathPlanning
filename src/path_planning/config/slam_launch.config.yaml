@@ -1,0 +1,43 @@
+slam_toolbox:
+  ros__parameters:
+    # Solver
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # Frames and topics
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    mode: mapping
+    use_map_saver: true
+
+    # Serialized pose graph base path; no extension
+    # map_file_name: /absolute/path/to/result_map
+    # map_start_pose: [0.0, 0.0, 0.0]
+    # map_start_at_dock: false
+
+    # Scan processing
+    use_scan_matching: true
+    minimum_time_interval: 0.5
+    min_laser_range: 0.12
+    max_laser_range: 10.0
+    scan_buffer_size: 3
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    transform_publish_period: 0.02
+
+    use_sim_time: true
+    debug_logging: false
+
+map_saver:
+  ros__parameters:
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: true
+    introspection_mode: "disabled"
