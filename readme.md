@@ -4,52 +4,38 @@
 >
 > 본 워크스페이스는 nav2 프레임워크를 사용하여 로봇을 이동시키고 커스텀 데이터 인터페이스와 연동을 테스트하기 위해 생성되었다.
 
-### 환경 설정
-- ROS2(iron)
-- nav2
-- Groot2
-- rviz2
+### 시스템 구성
 
-### 환경 세팅 방법
+![시스템 구성도](./data/images/system_structure.png)
+
+### 개발 환경
+| 항목 | 버전 |
+| --- | --- |
+| ROS2 |iron|
+|Nav2|1.2.10(iron)|
+|slam_toolbox|2.7.4(iron)|
+|rviz2|12.4.10(iron)|
+
+### 환경 세팅
 
 1. Nav2 설치
 ``` 
 sudo apt update
-sudo apt install ros-{$ROS_DISTRO}-navigation2 ros-{$ROS_DISTRO}-nav2-bringup
+sudo apt install -y \
+    ros-iron-navigation2 \
+    ros-iron-nav2-bringup \
+    ros-iron-slam-toolbox \
+    ros-iron-rviz2
 ```
 
-2. 시각화를 위해서는 Groot2를 설치해야 한다.
-- 먼저 `/opt/ros/iron/share/nav2_behavior_tree/nav2_tree_nodes.xml`을 불러와야 bt의 노드들의 정보를 가져올 수 있다.
-- 위의 트리를 불러온 다음 커스텀 트리를 불러오면 된다.
+### 지원 기능
+|명령어|기능|
+|---|---|
+|`ros2 launch path_planning localization_launch.py` | 주어진 지도를 기준으로 로봇의 상대적인 위치 추정 |
+|`ros2 launch path_planning navigation_launch.py` | 주어진 지도 상에서 경로 탐색 및 로봇 제어|
+|`ros2 launch path_planning rviz_launch.py` | rviz2 실행|
+|`ros2 launch path_planning slam_launch.py` | SLAM 수행|
+|`ros2 run path_planning save_map_client` | SLAM으로 생성된 지도를 pgm과 yaml 파일로 저장 |
+|`ros2 run path_planning goal_pose_client` |로봇에 목적지까지 이동 명령|
 
-# 임시 작성 공간
-
-### 통신 데이터 인터페이스
-Nav2에서 액션 서버는 `NavigateToPose` action을 통해 최상위 BT 네비게이터와 통신한다.
-
-### Nav2의 액션 서버들
-**Planner**
-
-**Controller**
-
-**Smoother**
-
-**Recovery Server**
-
-### 제공되어야 하는 변환
-Navigation 프로젝트는 커뮤니티 표준에 따라 2가지 주요 변환이 제공되어야 한다.
-- `map`->`odom`
-    - localization, mapping, SLAM 등에 의해 제공된다.
-- `odom`->`base_link`
-    - odometry 시스템에 의해 제공된다.
-
-REP105에서는 navigation과 더 큰 ROS 생태계에 필요한 frame과 규약을 정의한다. 이러한 규약은 커뮤니티에서 제공되는 풍부한 positioning(localization), odometry 및 SLAM 프로젝트를 사용하기 위해 항상 따라야 한다.
-
-간단하게 설명하면 로봇에 대해 최소한 `map`->`odom`->`base_link`->`[sensor_frames]`를 포함하는 TF 트리를 구성해야 한다는 것이다.
-
-### launch 파일에서 log_level 값
-- debug: 상세한 디버깅 정보
-- info: 일반적인 실행 정보
-- warn: 경고
-- error: 오류
-- fatal: 치명적인 오류
+# 실험 결과
