@@ -43,7 +43,7 @@ sudo apt install -y \
 각 조건마다 5번씩 테스트를 수행하였다.
 
 | Planner | Controller | 평균 시간 | 평균 이동 거리 | 비고 |
-| --- | - | ---        | ---      |     -  | - | - |
+| --- | - | ---        | ---      |     -  |
 | Smac planner 2D | DWB | 37.52 | 1.97 | |
 | Navfn | DWB | 33.689 | 1.96 | |
 | Smac planner 2D | RPP | 32.999 | 1.99 | 경로 추종 실패 사례 발견 |
